@@ -9,6 +9,7 @@ import com.example.backend.service.employeeService;
 
 import java.util.*;
 import org.springframework.data.domain.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/employee")
@@ -23,7 +24,7 @@ public class employeeController {
     // Create employee along with login credentials
     @PostMapping("/add")
     public Employee addEmployee(
-            @RequestBody EmployeeCreateRequest request) {
+            @Valid @RequestBody EmployeeCreateRequest request) {
 
         Employee employee = new Employee();
 
@@ -51,7 +52,7 @@ public class employeeController {
     @PutMapping("/update/{id}")
     public Optional<Employee> updateEmployee(
             @PathVariable long id,
-            @RequestBody Employee e,
+            @Valid @RequestBody Employee e,
             @RequestParam long departmentId) {
 
         return es.updateEmployee(id, e, departmentId);

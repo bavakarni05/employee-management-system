@@ -2,6 +2,8 @@
 package com.example.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 @Entity
@@ -30,15 +32,19 @@ public class LeaveRequest {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @NotNull(message = "Leave type is required")
     private LeaveType leaveType;
 
     @Column(nullable = false)
+    @NotNull(message = "Start date is required")
     private LocalDate startDate;
 
     @Column(nullable = false)
+    @NotNull(message = "End date is required")
     private LocalDate endDate;
 
     @Column(nullable = false)
+    @NotBlank(message = "Reason is required")
     private String reason;
 
     @Enumerated(EnumType.STRING)

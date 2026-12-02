@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
+import jakarta.validation.Valid;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ public class authController {
     // Login
     @PostMapping("/login")
     public ResponseEntity<loginResponse> login(
-            @RequestBody LoginRequest request) {
+            @Valid @RequestBody LoginRequest request) {
 
         authTokens tokens = authService.loginAndGenerateTokens(
                 request.getUsername(),
