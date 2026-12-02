@@ -1,6 +1,9 @@
 
 package com.example.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,11 +18,13 @@ public class Employee {
    
     @ManyToOne
     @JoinColumn(name = "departmentId")
+    @JsonBackReference("department-employee")
     private Department dept;
 
     
     @OneToOne
     @JoinColumn(name = "user_id", unique = true)
+    @JsonManagedReference("employee-user")
     private User user;
 
     public Employee() {

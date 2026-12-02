@@ -9,17 +9,22 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.example.backend.controller.employeeController;
+import com.example.backend.entity.Department;
 import com.example.backend.entity.Employee;
 import com.example.backend.service.employeeService;
+import com.example.backend.service.jwtService;
 
 import org.springframework.http.MediaType;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 
+@AutoConfigureMockMvc(addFilters = false)
 @WebMvcTest(employeeController.class)
 public class employeeControllerTest {
 
@@ -28,6 +33,9 @@ public class employeeControllerTest {
 
     @MockitoBean
     employeeService es;
+
+    @MockitoBean
+    jwtService js;
 
     @Test
     void testGetEmployees() throws Exception {
@@ -54,16 +62,18 @@ public class employeeControllerTest {
     void testAddEmployee() throws Exception{
         Employee e=new Employee();
         e.setName("Bava");
-        e.setDept("Testing");
+        e.setDept(new Department("Testing"));
         e.setEmail("bava@gmail.com");
-        when(es.addEmployee(any(Employee.class))).thenReturn(e);
+        when(es.addEmployee(any(Employee.class), eq(1L), eq("bava"), eq("password"))).thenReturn(e);
         mockMvc.perform(post("/api/employee/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                 {
                     "name": "Bava",
                     "email": "bava@gmail.com",
-                    "dept": "Testing"
+                    "departmentId": 1,
+                    "username": "bava",
+                    "password": "password"
                 }
                 """))
             .andExpect(status().isOk())

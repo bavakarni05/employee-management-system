@@ -1,5 +1,9 @@
 package com.example.backend.entity;
 import java.util.*;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -9,6 +13,7 @@ public class Department {
         private long departmentId;
         String departmentName;
         @OneToMany(mappedBy = "dept")
+       @JsonManagedReference("department-employee")
         private List<Employee> emp;
         public Department(){
         }
