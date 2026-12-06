@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import com.example.backend.entity.Employee;
 import com.example.backend.DTO.EmployeeCreateRequest;
+import com.example.backend.DTO.ChangePasswordRequest;
 import com.example.backend.service.employeeService;
 
 import java.util.*;
@@ -85,5 +86,16 @@ public Employee getMyProfile(Authentication authentication) {
 
     return es.getMyProfile(username);
 }
+
+    @PostMapping("/change-password")
+    public void changePassword(
+            Authentication authentication,
+            @Valid @RequestBody ChangePasswordRequest request) {
+
+        es.changePassword(
+                authentication.getName(),
+                request.getCurrentPassword(),
+                request.getNewPassword());
+    }
 
 }

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="card login-card">
+      <h1>Employee Management</h1>
+      <p class="muted">Sign in to continue</p>
+      <label>Username
+        <input name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">Employee Management</div>
+      <nav id="nav"></nav>
+      <div class="user">
+        <span id="user-label"></span>
+        <button id="logout-btn" class="btn small">Logout</button>
+      </div>
+    </header>
+    <main id="content"></main>
+  </div>
+
+  <!-- Generic form dialog -->
+  <dialog id="dialog">
+    <form id="dialog-form" method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="dialog-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

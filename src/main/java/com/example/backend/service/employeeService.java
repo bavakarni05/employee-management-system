@@ -123,4 +123,21 @@ public class employeeService {
             .orElseThrow(() ->
                     new RuntimeException("Employee profile not found"));
 }
+
+    @Transactional
+    public void changePassword(
+            String username,
+            String currentPassword,
+            String newPassword) {
+
+        User user = ur.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!pe.matches(currentPassword, user.getPassword())) {
+            throw new RuntimeException("Current password is incorrect");
+        }
+
+        user.setPassword(pe.encode(newPassword));
+        ur.save(user);
+    }
 }

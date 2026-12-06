@@ -35,6 +35,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/auth/refresh",
+                    "/", "/index.html", "/css/*", "/js/*", "/favicon.ico",
                     "/swagger-ui/**",
                     "/v3/api-docs/**"
                 ).permitAll()
@@ -53,12 +54,16 @@ public class SecurityConfig {
                 .requestMatchers("/api/department/**")
                 .hasRole("ADMIN")
                 
-                 .requestMatchers("/api/employee/my-profile").hasRole("EMPLOYEE")
+                 .requestMatchers(
+                           "/api/employee/my-profile",
+                           "/api/employee/change-password"
+                 ).hasRole("EMPLOYEE")
 
                  .requestMatchers(
                            "/api/leave/apply",
                            "/api/leave/my-requests",
                            "/api/leave/cancel/**"
+
                   ).hasRole("EMPLOYEE")
 
                   .requestMatchers(
