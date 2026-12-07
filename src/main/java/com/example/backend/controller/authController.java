@@ -64,6 +64,27 @@ public class authController {
                 .body(new loginResponse(tokens.getAccessToken()));
     }
 
+    // Revoke refresh token and clear its cookie
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @CookieValue(name = "refreshToken", required = false)
+            String refreshToken) {
+
+        authService.logout(refreshToken);
+
+        ResponseCookie cookie = ResponseCookie.from("refreshToken", "")
+                .httpOnly(true)
+                .secure(false)
+                .path("/api/auth")
+                .sameSite("Lax")
+                .maxAge(Duration.ZERO)
+                .build();
+
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .build();
+    }
+
     // Create HttpOnly refresh cookie
     private ResponseCookie createRefreshCookie(String refreshToken) {
 

@@ -35,6 +35,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/auth/refresh",
+            
                     "/", "/index.html", "/css/*", "/js/*", "/favicon.ico",
                     "/swagger-ui/**",
                     "/v3/api-docs/**"
@@ -72,9 +73,9 @@ public class SecurityConfig {
                            "/api/leave/approve/**",
                            "/api/leave/reject/**"
                    ).hasRole("ADMIN")
-
+                   .requestMatchers("/api/auth/logout").authenticated()
                 // All remaining endpoints require authentication
-                .anyRequest().authenticated()
+                  .anyRequest().authenticated()
             )
 
             .addFilterBefore(
