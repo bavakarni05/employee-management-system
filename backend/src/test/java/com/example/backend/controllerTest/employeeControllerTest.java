@@ -64,7 +64,13 @@ public class employeeControllerTest {
         e.setName("Bava");
         e.setDept(new Department("Testing"));
         e.setEmail("bava@gmail.com");
-        when(es.addEmployee(any(Employee.class), eq(1L), eq("bava"), eq("password"))).thenReturn(e);
+        when(es.addEmployee(
+                any(Employee.class),
+                eq(1L),
+                eq("bava"),
+                eq("password"),
+                eq("BENCH"),
+                eq(null))).thenReturn(e);
         mockMvc.perform(post("/api/employee/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
@@ -73,7 +79,8 @@ public class employeeControllerTest {
                     "email": "bava@gmail.com",
                     "departmentId": 1,
                     "username": "bava",
-                    "password": "password"
+                    "password": "password",
+                    "allocationType": "BENCH"
                 }
                 """))
             .andExpect(status().isOk())
