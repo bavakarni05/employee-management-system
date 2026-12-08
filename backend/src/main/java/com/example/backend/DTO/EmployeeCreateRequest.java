@@ -25,6 +25,8 @@ public class EmployeeCreateRequest {
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must contain at least 8 characters")
     private String password;
+    private String allocationType;
+    private Long projectId;
 
     public EmployeeCreateRequest() {
     }
@@ -67,5 +69,21 @@ public class EmployeeCreateRequest {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getAllocationType() {
+        return allocationType;
+    }
+
+    public void setAllocationType(String allocationType) {
+        this.allocationType = allocationType;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
     }
 }

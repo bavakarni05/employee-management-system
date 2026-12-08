@@ -49,10 +49,10 @@ public class authService {
     public User login(String username, String enteredPassword) {
 
         User user = findUser(username)
-                .orElseThrow(() -> new RuntimeException("Invalid username or password"));
+                .orElseThrow(() -> new RuntimeException("Invalid username"));
 
         if (!verifyPassword(enteredPassword, user.getPassword())) {
-            throw new RuntimeException("Invalid username or password");
+            throw new RuntimeException("Invalid password");
         }
 
         return user;
