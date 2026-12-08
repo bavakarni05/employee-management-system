@@ -7,7 +7,6 @@ import com.example.backend.entity.Employee;
 import com.example.backend.DTO.EmployeeCreateRequest;
 import com.example.backend.DTO.ChangePasswordRequest;
 import com.example.backend.service.employeeService;
-import com.example.backend.DTO.EmployeeAllocationRequest;
 
 import java.util.*;
 import org.springframework.data.domain.*;
@@ -25,12 +24,8 @@ public class employeeController {
 
     // Create employee along with login credentials
     @PostMapping("/add")
-<<<<<<< HEAD
     public Employee addEmployee(
             @Valid @RequestBody EmployeeCreateRequest request) {
-=======
-    public Employee addEmployee(@RequestBody EmployeeCreateRequest request) {
->>>>>>> krishna-feature
 
         Employee employee = new Employee();
 
@@ -46,20 +41,6 @@ public class employeeController {
                 request.getProjectId()
         );
     }
-
-    // Update employee project or bench allocation
-    @PutMapping("/allocation/{employeeId}")
-    public Employee updateEmployeeAllocation(
-            @PathVariable Long employeeId,
-            @RequestBody EmployeeAllocationRequest request) {
-
-        return es.updateEmployeeAllocation(
-                employeeId,
-                request.getAllocationType(),
-                request.getProjectId()
-        );
-    }
-
 
     @GetMapping("/getting")
     public List<Employee> getEmployee() {

@@ -5,12 +5,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.backend.service.employeeService;
-import com.example.backend.repository.DepartmentRepo;
 import com.example.backend.repository.employeeRepo;
-import com.example.backend.repository.userRepo;
-import com.example.backend.entity.Department;
 import com.example.backend.entity.Employee;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
@@ -22,15 +18,6 @@ public class employeeTest {
 @Mock 
 employeeRepo er;
 
-@Mock
-DepartmentRepo dr;
-
-@Mock
-userRepo ur;
-
-@Mock
-PasswordEncoder pe;
-
 @InjectMocks 
 employeeService es;
 
@@ -38,14 +25,10 @@ employeeService es;
     void testAddEmployee(){
             Employee e=new Employee();
             e.setName("Bava");
-            Department department = new Department("Testing");
-            e.setDept(department);
+            e.setDept("Testing");
             e.setEmail("bava@gmail.com");
-            when(ur.findByUsername("bava")).thenReturn(Optional.empty());
-            when(dr.findById(1L)).thenReturn(Optional.of(department));
-            when(pe.encode("password")).thenReturn("encoded");
             when(er.save(e)).thenReturn(e);
-            es.addEmployee(e, 1L, "bava", "password");
+            es.addEmployee(e); 
             assertEquals("Bava", e.getName());
     }
 
@@ -61,7 +44,7 @@ employeeService es;
         long id=1L;
         Employee e=new Employee();
         e.setName("Bava");
-        e.setDept(new Department("Development"));
+        e.setDept("Development");
         e.setEmail("bavakarni@gmail.com");
         when(er.findById(id)).thenReturn(Optional.of(e));
         Employee result=es.getEmployeeById(id);
@@ -71,15 +54,14 @@ employeeService es;
      void testUpdateEmployee(){
         Employee e=new Employee();
         e.setName("Bava");
-        Department department = new Department("Testing");
-        e.setDept(department);
+        e.setDept("Testing");
         e.setEmail("bavakarni@gmail.com");
         long id=1L;
         when(er.findById(id)).thenReturn(Optional.of(e));
-        when(dr.findById(1L)).thenReturn(Optional.of(department));
         when(er.save(e)).thenReturn(e);
-        es.updateEmployee(id, e, 1L);
+        es.updateEmployee(id, e);
         verify(er, times(1)).save(e);
      }
+
 
 }
