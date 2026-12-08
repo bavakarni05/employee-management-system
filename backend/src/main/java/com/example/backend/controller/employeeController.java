@@ -6,6 +6,7 @@ import org.springframework.security.core.Authentication;
 import com.example.backend.entity.Employee;
 import com.example.backend.DTO.EmployeeCreateRequest;
 import com.example.backend.DTO.ChangePasswordRequest;
+import com.example.backend.DTO.EmployeeAllocationRequest;
 import com.example.backend.service.employeeService;
 
 import java.util.*;
@@ -41,7 +42,18 @@ public class employeeController {
                 request.getProjectId()
         );
     }
+   // Update employee project or bench allocation
+    @PutMapping("/allocation/{employeeId}")
+    public Employee updateEmployeeAllocation(
+            @PathVariable Long employeeId,
+            @RequestBody EmployeeAllocationRequest request) {
 
+        return es.updateEmployeeAllocation(
+                employeeId,
+                request.getAllocationType(),
+                request.getProjectId()
+        );
+    }
     @GetMapping("/getting")
     public List<Employee> getEmployee() {
         return es.getAllEmployee();
