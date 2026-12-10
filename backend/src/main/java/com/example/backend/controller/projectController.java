@@ -5,7 +5,9 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
+import com.example.backend.entity.Employee;
 import com.example.backend.entity.Project;
+import com.example.backend.service.employeeService;
 import com.example.backend.service.projectService;
 
 @RestController
@@ -13,9 +15,11 @@ import com.example.backend.service.projectService;
 public class projectController {
 
     private final projectService ps;
+    private final employeeService es;
 
-    public projectController(projectService ps) {
+    public projectController(projectService ps, employeeService es) {
         this.ps = ps;
+        this.es = es;
     }
 
     // Create project
@@ -34,6 +38,12 @@ public class projectController {
     @GetMapping("/get/{id}")
     public Project getProjectById(@PathVariable Long id) {
         return ps.getProjectById(id);
+    }
+
+    // Get employees assigned to a project
+    @GetMapping("/{id}/employees")
+    public List<Employee> getEmployeesByProjectId(@PathVariable Long id) {
+        return es.getEmployeesByProjectId(id);
     }
 
     // Update project

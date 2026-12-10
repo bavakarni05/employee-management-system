@@ -146,6 +146,11 @@ public class employeeService {
         return er.findEmployeesByDepartment(dept);
     }
 
+    // GET EMPLOYEES BY PROJECT
+    public List<Employee> getEmployeesByProjectId(Long projectId) {
+        return er.findByProject_ProjectId(projectId);
+    }
+
     // PAGINATION
     public Page<Employee> getEmployeesByPage(int page, int size) {
         Pageable p = PageRequest.of(page, size);
