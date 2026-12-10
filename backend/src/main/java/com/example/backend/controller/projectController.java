@@ -40,12 +40,6 @@ public class projectController {
         return ps.getProjectById(id);
     }
 
-    // Get employees assigned to a project
-    @GetMapping("/{id}/employees")
-    public List<Employee> getEmployeesByProjectId(@PathVariable Long id) {
-        return es.getEmployeesByProjectId(id);
-    }
-
     // Update project
     @PutMapping("/update/{id}")
     public Project updateProject(
@@ -60,4 +54,11 @@ public class projectController {
         ps.deleteProject(id);
         return "Project deleted successfully";
     }
+
+ // Get employees assigned to a project
+    @GetMapping("getEmployee/{id}")
+    public List<Employee> getEmployeesByProjectId(@PathVariable Long id) {
+        return es.getEmployeesByProjectId(id);
+    }
+
 }
