@@ -55,6 +55,10 @@ public class SecurityConfig {
                 .requestMatchers("/api/department/**")
                 .hasRole("ADMIN")
 
+                // Admin-only admin management operations
+                .requestMatchers("/api/admin/**")
+                .hasRole("ADMIN")
+
                     // Admin-only project operations
                     .requestMatchers("/api/projects/**")
                     .hasRole("ADMIN")
