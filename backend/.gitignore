@@ -31,3 +31,32 @@ build/
 
 ### VS Code ###
 .vscode/
+backend/src/main/resources/application.properties
+backend/target/
+*.exec
+
+### Environment & Secrets ###
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+### Frontend / Node ###
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+### OS ###
+.DS_Store
+Thumbs.db
