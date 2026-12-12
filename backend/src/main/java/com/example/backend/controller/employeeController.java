@@ -5,11 +5,13 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import com.example.backend.entity.Employee;
 import com.example.backend.DTO.EmployeeCreateRequest;
-import com.example.backend.service.employeeService;
+import com.example.backend.DTO.ChangePasswordRequest;
 import com.example.backend.DTO.EmployeeAllocationRequest;
+import com.example.backend.service.employeeService;
 
 import java.util.*;
 import org.springframework.data.domain.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/employee")
@@ -23,7 +25,8 @@ public class employeeController {
 
     // Create employee along with login credentials
     @PostMapping("/add")
-    public Employee addEmployee(@RequestBody EmployeeCreateRequest request) {
+    public Employee addEmployee(
+            @Valid @RequestBody EmployeeCreateRequest request) {
 
         Employee employee = new Employee();
 
@@ -39,8 +42,7 @@ public class employeeController {
                 request.getProjectId()
         );
     }
-
-    // Update employee project or bench allocation
+   // Update employee project or bench allocation
     @PutMapping("/allocation/{employeeId}")
     public Employee updateEmployeeAllocation(
             @PathVariable Long employeeId,
@@ -52,8 +54,6 @@ public class employeeController {
                 request.getProjectId()
         );
     }
-
-
     @GetMapping("/getting")
     public List<Employee> getEmployee() {
         return es.getAllEmployee();
@@ -67,7 +67,7 @@ public class employeeController {
     @PutMapping("/update/{id}")
     public Optional<Employee> updateEmployee(
             @PathVariable long id,
-            @RequestBody Employee e,
+            @Valid @RequestBody Employee e,
             @RequestParam long departmentId) {
 
         return es.updateEmployee(id, e, departmentId);
@@ -100,5 +100,16 @@ public Employee getMyProfile(Authentication authentication) {
 
     return es.getMyProfile(username);
 }
+
+    @PostMapping("/change-password")
+    public void changePassword(
+            Authentication authentication,
+            @Valid @RequestBody ChangePasswordRequest request) {
+
+        es.changePassword(
+                authentication.getName(),
+                request.getCurrentPassword(),
+                request.getNewPassword());
+    }
 
 }

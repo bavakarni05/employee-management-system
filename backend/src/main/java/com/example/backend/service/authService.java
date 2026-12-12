@@ -138,4 +138,21 @@ public class authService {
 
         return new authTokens(newAccessToken, newRefreshToken);
     }
+
+    // Revoke the supplied refresh token
+    @Transactional
+    public void logout(String refreshToken) {
+
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return;
+        }
+
+        refreshTokenRepository.findByTokenHash(hashToken(refreshToken))
+                .ifPresent(storedToken -> {
+                    if (!storedToken.isRevoked()) {
+                        storedToken.setRevoked(true);
+                        refreshTokenRepository.save(storedToken);
+                    }
+                });
+    }
 }

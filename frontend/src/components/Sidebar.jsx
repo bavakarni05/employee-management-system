@@ -1,12 +1,25 @@
+import { useAuth } from "../context/AuthContext";
+
 function Sidebar({ activePage, setActivePage }) {
-  const menuItems = [
-    "Dashboard",
-    "Employees",
-    "Departments",
-    "Projects",
-    "Bench",
-    "Leaves",
+  const { user, isAdmin } = useAuth();
+
+  const adminMenu = [
+    { key: "Dashboard", icon: "▦" },
+    { key: "Employees", icon: "♙" },
+    { key: "Departments", icon: "▤" },
+    { key: "Projects", icon: "▣" },
+    { key: "Bench", icon: "◷" },
+    { key: "Leaves", icon: "▧" },
+    { key: "Admins", icon: "⚙" },
   ];
+
+  const employeeMenu = [
+    { key: "My Profile", icon: "♙" },
+    { key: "My Leaves", icon: "▧" },
+  ];
+
+  const menuItems = isAdmin ? adminMenu : employeeMenu;
+  const avatarLetter = (user?.username?.[0] || "U").toUpperCase();
 
   return (
     <aside className="sidebar">
@@ -20,28 +33,21 @@ function Sidebar({ activePage, setActivePage }) {
       <nav>
         {menuItems.map((item) => (
           <button
-            key={item}
-            className={`menu-item ${
-              activePage === item ? "active" : ""
-            }`}
-            onClick={() => setActivePage(item)}
+            key={item.key}
+            className={`menu-item ${activePage === item.key ? "active" : ""}`}
+            onClick={() => setActivePage(item.key)}
           >
-            {item === "Dashboard" && "▦"}
-            {item === "Employees" && "♙"}
-            {item === "Departments" && "▤"}
-            {item === "Projects" && "▣"}
-            {item === "Bench" && "◷"}
-            {item === "Leaves" && "▧"}
-            <span>{item}</span>
+            {item.icon}
+            <span>{item.key}</span>
           </button>
         ))}
       </nav>
 
       <div className="sidebar-bottom">
-        <div className="admin-avatar">A</div>
+        <div className="admin-avatar">{avatarLetter}</div>
         <div>
-          <strong>Administrator</strong>
-          <small>Admin Account</small>
+          <strong>{user?.username || "User"}</strong>
+          <small>{isAdmin ? "Admin Account" : "Employee Account"}</small>
         </div>
       </div>
     </aside>

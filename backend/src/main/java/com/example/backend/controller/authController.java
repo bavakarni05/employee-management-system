@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
+import jakarta.validation.Valid;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ public class authController {
     // Login
     @PostMapping("/login")
     public ResponseEntity<loginResponse> login(
-            @RequestBody LoginRequest request) {
+            @Valid @RequestBody LoginRequest request) {
 
         authTokens tokens = authService.loginAndGenerateTokens(
                 request.getUsername(),
@@ -61,6 +62,27 @@ public class authController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(new loginResponse(tokens.getAccessToken()));
+    }
+
+    // Revoke refresh token and clear its cookie
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @CookieValue(name = "refreshToken", required = false)
+            String refreshToken) {
+
+        authService.logout(refreshToken);
+
+        ResponseCookie cookie = ResponseCookie.from("refreshToken", "")
+                .httpOnly(true)
+                .secure(false)
+                .path("/api/auth")
+                .sameSite("Lax")
+                .maxAge(Duration.ZERO)
+                .build();
+
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .build();
     }
 
     // Create HttpOnly refresh cookie

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/leave")
@@ -22,7 +23,7 @@ public class leaveController {
     
     @PostMapping("/apply")
     public LeaveRequest applyLeave(
-            @RequestBody LeaveRequest request,
+            @Valid @RequestBody LeaveRequest request,
             Authentication authentication) {
 
         String username = authentication.getName();

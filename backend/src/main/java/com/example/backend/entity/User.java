@@ -1,6 +1,9 @@
 
 package com.example.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -22,6 +25,7 @@ public class User {
 
     // One user account belongs to one employee
     @OneToOne(mappedBy = "user")
+    @JsonBackReference("employee-user")
     private Employee employee;
 
     public User() {

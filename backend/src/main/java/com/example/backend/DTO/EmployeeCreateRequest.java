@@ -1,13 +1,29 @@
 
 package com.example.backend.DTO;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class EmployeeCreateRequest {
 
+    @NotBlank(message = "Name is required")
     private String name;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email format is invalid")
     private String email;
+
+    @Positive(message = "Department ID must be greater than 0")
     private long departmentId;
 
+    @NotBlank(message = "Username is required")
+    @Size(min = 4, max = 30, message = "Username must contain between 4 and 30 characters")
     private String username;
+
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must contain at least 8 characters")
     private String password;
     private String allocationType;
     private Long projectId;

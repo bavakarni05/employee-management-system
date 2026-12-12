@@ -1,0 +1,7 @@
+spring.datasource.url= //Define DB URL
+spring.datasource.username= //Define username
+spring.datasource.password= //Define password
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+jwt.secret= //Define secret
+server.port= //Define port

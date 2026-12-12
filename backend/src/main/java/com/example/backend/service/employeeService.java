@@ -44,9 +44,10 @@ public class employeeService {
         this.er = er;
         this.dr = dr;
         this.ur = ur;
+        this.pe = pe;
+
         this.pr = pr;
         this.br = br;
-        this.pe = pe;
     }
 
     // ADD EMPLOYEE WITH PROJECT OR BENCH ALLOCATION
@@ -145,6 +146,11 @@ public class employeeService {
         return er.findEmployeesByDepartment(dept);
     }
 
+    // GET EMPLOYEES BY PROJECT
+    public List<Employee> getEmployeesByProjectId(Long projectId) {
+        return er.findByProject_ProjectId(projectId);
+    }
+
     // PAGINATION
     public Page<Employee> getEmployeesByPage(int page, int size) {
         Pageable p = PageRequest.of(page, size);
@@ -192,13 +198,30 @@ public class employeeService {
         er.delete(employee);
     }
 
-    // EMPLOYEE PROFILE
     public Employee getMyProfile(String username) {
 
-        return er.findByUser_Username(username)
-                .orElseThrow(() ->
-                        new RuntimeException("Employee profile not found"));
+    return er.findByUser_Username(username)
+            .orElseThrow(() ->
+                    new RuntimeException("Employee profile not found"));
+}
+
+    @Transactional
+    public void changePassword(
+            String username,
+            String currentPassword,
+            String newPassword) {
+
+        User user = ur.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!pe.matches(currentPassword, user.getPassword())) {
+            throw new RuntimeException("Current password is incorrect");
+        }
+
+        user.setPassword(pe.encode(newPassword));
+        ur.save(user);
     }
+
 
 
     @Transactional
