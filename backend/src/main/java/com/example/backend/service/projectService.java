@@ -6,15 +6,18 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.backend.entity.Project;
+import com.example.backend.logging.BusinessAuditLogger;
 import com.example.backend.repository.ProjectRepo;
 
 @Service
 public class projectService {
 
     private final ProjectRepo pr;
+    private final BusinessAuditLogger auditLogger;
 
-    public projectService(ProjectRepo pr) {
+    public projectService(ProjectRepo pr, BusinessAuditLogger auditLogger) {
         this.pr = pr;
+        this.auditLogger = auditLogger;
     }
 
     // Create project
@@ -24,7 +27,9 @@ public class projectService {
             throw new RuntimeException("Project name already exists");
         }
 
-        return pr.save(project);
+        Project savedProject = pr.save(project);
+        auditLogger.log("created project with ID: " + savedProject.getProjectId());
+        return savedProject;
     }
 
     // Get all projects
@@ -52,7 +57,9 @@ public class projectService {
         existingProject.setDescription(updatedProject.getDescription());
         existingProject.setStatus(updatedProject.getStatus());
 
-        return pr.save(existingProject);
+        Project savedProject = pr.save(existingProject);
+        auditLogger.log("updated project with ID: " + id);
+        return savedProject;
     }
 
     // Delete project
@@ -61,5 +68,6 @@ public class projectService {
         Project project = getProjectById(id);
 
         pr.delete(project);
+        auditLogger.log("deleted project with ID: " + id);
     }
 }

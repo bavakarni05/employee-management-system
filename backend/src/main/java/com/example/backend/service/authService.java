@@ -6,6 +6,7 @@ import com.example.backend.repository.refreshTokenRepo;
 import com.example.backend.entity.User;
 import com.example.backend.entity.refreshToken;
 import com.example.backend.DTO.authTokens;
+import com.example.backend.logging.BusinessAuditLogger;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -25,17 +26,20 @@ public class authService {
     private final PasswordEncoder pe;
     private final jwtService jwtService;
     private final refreshTokenRepo refreshTokenRepository;
+    private final BusinessAuditLogger auditLogger;
 
     public authService(
             userRepo ur,
             PasswordEncoder pe,
             jwtService jwtService,
-            refreshTokenRepo refreshTokenRepository) {
+            refreshTokenRepo refreshTokenRepository,
+            BusinessAuditLogger auditLogger) {
 
         this.ur = ur;
         this.pe = pe;
         this.jwtService = jwtService;
         this.refreshTokenRepository = refreshTokenRepository;
+        this.auditLogger = auditLogger;
     }
 
     public Optional<User> findUser(String username) {
@@ -98,6 +102,7 @@ public class authService {
         String refreshToken = jwtService.generateRefreshToken(user.getUsername());
 
         saveRefreshToken(user.getUsername(), refreshToken);
+        auditLogger.logAs(user.getRole().name(), user.getUsername(), "logged in");
 
         return new authTokens(accessToken, refreshToken);
     }
@@ -135,6 +140,7 @@ public class authService {
         String newRefreshToken = jwtService.generateRefreshToken(username);
 
         saveRefreshToken(username, newRefreshToken);
+        auditLogger.logAs(user.getRole().name(), user.getUsername(), "refreshed session");
 
         return new authTokens(newAccessToken, newRefreshToken);
     }
@@ -152,6 +158,11 @@ public class authService {
                     if (!storedToken.isRevoked()) {
                         storedToken.setRevoked(true);
                         refreshTokenRepository.save(storedToken);
+                        ur.findByUsername(storedToken.getUsername())
+                                .ifPresent(user -> auditLogger.logAs(
+                                        user.getRole().name(),
+                                        user.getUsername(),
+                                        "logged out"));
                     }
                 });
     }

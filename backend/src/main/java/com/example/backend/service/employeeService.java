@@ -13,6 +13,7 @@ import com.example.backend.entity.User;
 import com.example.backend.entity.Role;
 import com.example.backend.entity.Project;
 import com.example.backend.entity.Bench;
+import com.example.backend.logging.BusinessAuditLogger;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,6 +33,7 @@ public class employeeService {
     private final ProjectRepo pr;
     private final BenchRepo br;
     private final PasswordEncoder pe;
+    private final BusinessAuditLogger auditLogger;
 
     public employeeService(
             employeeRepo er,
@@ -39,7 +41,8 @@ public class employeeService {
             userRepo ur,
             ProjectRepo pr,
             BenchRepo br,
-            PasswordEncoder pe) {
+            PasswordEncoder pe,
+            BusinessAuditLogger auditLogger) {
 
         this.er = er;
         this.dr = dr;
@@ -48,6 +51,7 @@ public class employeeService {
 
         this.pr = pr;
         this.br = br;
+        this.auditLogger = auditLogger;
     }
 
     // ADD EMPLOYEE WITH PROJECT OR BENCH ALLOCATION
@@ -128,6 +132,7 @@ public class employeeService {
             br.save(bench);
         }
 
+        auditLogger.log("created employee with ID: " + savedEmployee.getId());
         return savedEmployee;
     }
 
@@ -176,6 +181,7 @@ public class employeeService {
             existingEmployee.setDept(dept);
 
             er.save(existingEmployee);
+            auditLogger.log("updated employee with ID: " + id);
 
             return Optional.of(existingEmployee);
         }
@@ -196,6 +202,7 @@ public class employeeService {
         bench.ifPresent(br::delete);
 
         er.delete(employee);
+        auditLogger.log("deleted employee with ID: " + id);
     }
 
     public Employee getMyProfile(String username) {
@@ -220,6 +227,7 @@ public class employeeService {
 
         user.setPassword(pe.encode(newPassword));
         ur.save(user);
+        auditLogger.log("changed password for own account");
     }
 
 
@@ -284,7 +292,9 @@ public class employeeService {
                     "Invalid allocation type. Use PROJECT or BENCH");
         }
 
-        return er.save(employee);
+        Employee updatedEmployee = er.save(employee);
+        auditLogger.log("updated allocation for employee with ID: " + employeeId);
+        return updatedEmployee;
     }
 
 }

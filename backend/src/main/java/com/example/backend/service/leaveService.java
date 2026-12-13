@@ -6,6 +6,7 @@ import com.example.backend.entity.LeaveRequest;
 import com.example.backend.entity.LeaveRequest.LeaveStatus;
 import com.example.backend.repository.employeeRepo;
 import com.example.backend.repository.leaveRepo;
+import com.example.backend.logging.BusinessAuditLogger;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,10 +19,12 @@ public class leaveService {
 
     private final leaveRepo lr;
     private final employeeRepo er;
+    private final BusinessAuditLogger auditLogger;
 
-    public leaveService(leaveRepo lr, employeeRepo er) {
+    public leaveService(leaveRepo lr, employeeRepo er, BusinessAuditLogger auditLogger) {
         this.lr = lr;
         this.er = er;
+        this.auditLogger = auditLogger;
     }
 
    
@@ -76,7 +79,9 @@ public class leaveService {
         request.setStatus(LeaveStatus.PENDING);
         request.setAdminRemark(null);
 
-        return lr.save(request);
+        LeaveRequest savedRequest = lr.save(request);
+        auditLogger.log("applied for leave request with ID: " + savedRequest.getId());
+        return savedRequest;
     }
 
     
@@ -104,7 +109,9 @@ public class leaveService {
 
         leave.setStatus(LeaveStatus.CANCELLED);
 
-        return lr.save(leave);
+        LeaveRequest cancelledLeave = lr.save(leave);
+        auditLogger.log("cancelled leave request with ID: " + leaveId);
+        return cancelledLeave;
     }
 
     
@@ -131,7 +138,9 @@ public class leaveService {
         leave.setStatus(LeaveStatus.APPROVED);
         leave.setAdminRemark(remark);
 
-        return lr.save(leave);
+        LeaveRequest approvedLeave = lr.save(leave);
+        auditLogger.log("approved leave request with ID: " + leaveId);
+        return approvedLeave;
     }
 
     
@@ -152,6 +161,8 @@ public class leaveService {
         leave.setStatus(LeaveStatus.REJECTED);
         leave.setAdminRemark(remark);
 
-        return lr.save(leave);
+        LeaveRequest rejectedLeave = lr.save(leave);
+        auditLogger.log("rejected leave request with ID: " + leaveId);
+        return rejectedLeave;
     }
 }

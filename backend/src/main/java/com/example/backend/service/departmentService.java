@@ -1,6 +1,7 @@
 package com.example.backend.service;
 import com.example.backend.entity.Department;
 import com.example.backend.repository.DepartmentRepo;
+import com.example.backend.logging.BusinessAuditLogger;
 import java.util.*;
 
 import org.springframework.stereotype.Service;
@@ -8,13 +9,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class departmentService {
      DepartmentRepo dr;
-      departmentService(DepartmentRepo dr){
+      private final BusinessAuditLogger auditLogger;
+      departmentService(DepartmentRepo dr, BusinessAuditLogger auditLogger){
         this.dr=dr;
+        this.auditLogger=auditLogger;
       }
 
       public Department addDepartment(Department d){
-        dr.save(d);
-        return d;
+        Department savedDepartment = dr.save(d);
+        auditLogger.log("created department with ID: " + savedDepartment.getDepartmentId());
+        return savedDepartment;
       }
        
       public Department getDepartmentById(long id){
@@ -31,8 +35,9 @@ public class departmentService {
                 
                 Department existingDepartment=dept.get();
                 existingDepartment.setDepartmentName(d.getDepartmentName());
-                dr.save(existingDepartment);
-                return Optional.of(existingDepartment);
+                Department updatedDepartment = dr.save(existingDepartment);
+                auditLogger.log("updated department with ID: " + id);
+                return Optional.of(updatedDepartment);
               }
               else{
                 return Optional.empty();
@@ -42,6 +47,7 @@ public class departmentService {
 
       public void deleteDepartment(long id){
         dr.deleteById(id);
+        auditLogger.log("deleted department with ID: " + id);
       }
 
 }
