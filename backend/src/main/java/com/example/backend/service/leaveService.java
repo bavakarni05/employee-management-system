@@ -42,10 +42,6 @@ public class leaveService {
             throw new RuntimeException("End date cannot be before start date");
         }
 
-        if (request.getLeaveType() == null) {
-            throw new RuntimeException("Leave type is required");
-        }
-
         if (request.getReason() == null || request.getReason().isBlank()) {
             throw new RuntimeException("Leave reason is required");
         }

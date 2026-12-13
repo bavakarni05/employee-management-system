@@ -29,10 +29,9 @@ function Leaves() {
   // Employee apply form state
   const [showApplyForm, setShowApplyForm] = useState(false);
   const [applyForm, setApplyForm] = useState({
-    leaveType: "CASUAL",
-    startDate: "",
-    endDate: "",
-    reason: "",
+  startDate: "",
+  endDate: "",
+  reason: "",
   });
 
   const loadLeaves = useCallback(async () => {
@@ -123,14 +122,12 @@ function Leaves() {
     setSubmitting(true);
     try {
       await applyLeave({
-        leaveType: applyForm.leaveType,
         startDate: applyForm.startDate,
         endDate: applyForm.endDate,
         reason: applyForm.reason.trim(),
       });
       setSuccess("Leave request submitted successfully.");
       setApplyForm({
-        leaveType: "CASUAL",
         startDate: "",
         endDate: "",
         reason: "",
@@ -268,10 +265,9 @@ function Leaves() {
             <thead>
               <tr>
                 {isAdmin && <th>Employee</th>}
-                <th>Leave Type</th>
+                <th>Reason</th>
                 <th>From</th>
                 <th>To</th>
-                <th>Reason</th>
                 <th>Status</th>
                 <th>Admin Remark</th>
                 <th>Action</th>
@@ -282,10 +278,9 @@ function Leaves() {
               {leaveList.map((leave) => (
                 <tr key={leave.id}>
                   {isAdmin && <td>{leave.employee?.name || "-"}</td>}
-                  <td>{leave.leaveType}</td>
+                  <td>{leave.reason}</td>
                   <td>{leave.startDate}</td>
                   <td>{leave.endDate}</td>
-                  <td>{leave.reason}</td>
                   <td>
                     <span className={`status ${(leave.status || "").toLowerCase()}`}>
                       {leave.status}
@@ -332,7 +327,7 @@ function Leaves() {
 
               {leaveList.length === 0 && (
                 <tr>
-                  <td colSpan={isAdmin ? "8" : "7"}>No leave requests found.</td>
+                  <td colSpan={isAdmin ? 7 : 6}>  No leave requests found.</td>
                 </tr>
               )}
             </tbody>
