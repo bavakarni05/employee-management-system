@@ -223,17 +223,6 @@ function Leaves() {
       {!isAdmin && showApplyForm && (
         <form className="employee-form" onSubmit={handleApplyLeave}>
           <h3>Apply for Leave</h3>
-          <select
-            value={applyForm.leaveType}
-            onChange={(e) =>
-              setApplyForm({ ...applyForm, leaveType: e.target.value })
-            }
-            disabled={submitting}
-          >
-            <option value="CASUAL">CASUAL</option>
-            <option value="SICK">SICK</option>
-            <option value="EARNED">EARNED</option>
-          </select>
 
           <input
             type="date"
