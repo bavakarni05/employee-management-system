@@ -16,11 +16,6 @@ public class LeaveRequest {
         CANCELLED
     }
 
-    public enum LeaveType {
-        CASUAL,
-        SICK,
-        EARNED
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,11 +24,6 @@ public class LeaveRequest {
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    @NotNull(message = "Leave type is required")
-    private LeaveType leaveType;
 
     @Column(nullable = false)
     @NotNull(message = "Start date is required")
@@ -66,14 +56,6 @@ public class LeaveRequest {
 
     public void setEmployee(Employee employee) {
         this.employee = employee;
-    }
-
-    public LeaveType getLeaveType() {
-        return leaveType;
-    }
-
-    public void setLeaveType(LeaveType leaveType) {
-        this.leaveType = leaveType;
     }
 
     public LocalDate getStartDate() {
